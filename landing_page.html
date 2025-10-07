@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome to HostelHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body, html {
+      height: 100%;
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Header */
+    .header {
+      background-color: #0d6efd;
+      color: white;
+      padding: 1rem 2rem;
+      text-align: center;
+      font-size: 1.5rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    /* Main Section */
+    .main-section {
+      height: calc(100vh - 80px); /* Subtract header height */
+    }
+
+    .image-side {
+      background: url('https://plus.unsplash.com/premium_photo-1716767947952-42e8fe3a28a2?w=900&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8aG9zdGVsfGVufDB8fDB8fHww')
+                  no-repeat center center;
+      background-size: cover;
+      height: 100%;
+    }
+
+    .form-side {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100%;
+      background-color: #f8f9fa;
+    }
+
+    .form-container {
+      width: 80%;
+      max-width: 400px;
+      padding: 2rem;
+      background: #ffffff;
+      border-radius: 15px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+      text-align: center;
+    }
+
+    .form-container h1 {
+      color: #0d6efd;
+      margin-bottom: 1.5rem;
+      font-weight: 700;
+    }
+
+    .btn-custom {
+      background-color: #0d6efd;
+      color: white;
+      padding: 12px 0;
+      margin-bottom: 1rem;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 500;
+      border: none;
+      transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+
+    .btn-custom:hover {
+      background-color: #084298;
+      transform: scale(1.02);
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    HostelHub - Smart Hostel Management
+  </div>
+
+  <!-- Main Section -->
+  <div class="container-fluid main-section">
+    <div class="row g-0 h-100">
+      <!-- Left: Form -->
+      <div class="col-lg-6 col-md-12 form-side">
+        <div class="form-container">
+          <h1>Welcome</h1>
+          <p class="mb-4 text-muted">Your one-stop solution for hostel management.</p>
+          <a href="{{ url_for('main.login') }}" class="btn btn-custom w-100">Student Portal</a>
+          <a href="{{ url_for('main.login') }}" class="btn btn-custom w-100">Admin Portal</a>
+        </div>
+      </div>
+
+      <!-- Right: Image -->
+      <div class="col-lg-6 d-none d-lg-block image-side"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

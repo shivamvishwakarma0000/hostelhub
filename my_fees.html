@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="mb-4">My Fee History</h1>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Amount</th>
+            <th>Month/Year</th>
+            <th>Due Date</th>
+            <th>Status</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fee in fees %}
+        <tr>
+            <td>₹{{ "%.2f"|format(fee.amount) }}</td>
+            <td>{{ fee.month_year }}</td>
+            <td>{{ fee.due_date.strftime('%d-%b-%Y') }}</td>
+            <td>
+                {% if fee.status == 'Paid' %}
+                    <span class="badge bg-success">Paid on {{ fee.paid_date.strftime('%d-%b-%Y') }}</span>
+                {% else %}
+                    <span class="badge bg-danger">Pending</span>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="4" class="text-center">No fee records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

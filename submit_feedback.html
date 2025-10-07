@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Submit Feedback or a Complaint</h2>
+<p>Your feedback is valuable to us. Please describe your issue or suggestion below.</p>
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">
+        {{ form.content.label(class="form-label") }}
+        {{ form.content(class="form-control", rows=8) }}
+    </div>
+    <div class="mb-3">
+        {{ form.submit(class="btn btn-primary") }}
+    </div>
+</form>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+    <h1 class="mb-4">Student Dashboard</h1>
+
+    {% if student %}
+        <div class="card">
+            <div class="card-header">
+                <h3>Welcome, {{ student.name }}!</h3>
+            </div>
+            <div class="card-body">
+                <h5 class="card-title">Your Profile Details</h5>
+                <ul class="list-group list-group-flush">
+                    <li class="list-group-item"><strong>Student ID:</strong> {{ student.student_id_number }}</li>
+                    <li class="list-group-item"><strong>Course:</strong> {{ student.course }}</li>
+                    <li class="list-group-item"><strong>Assigned Room:</strong> {{ student.room.room_number if student.room else 'Not yet assigned' }}</li>
+                    <li class="list-group-item"><strong>Assigned Bed:</strong> {{ student.bed_number if student.bed_number else 'Not yet assigned' }}</li>
+                </ul>
+            </div>
+        </div>
+    {% else %}
+        <div class="alert alert-warning">
+            Your detailed profile has not been created by the administrator yet. Please contact the hostel office.
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Notice Board</h1>
+    {% if current_user.role == 'admin' %}
+        <a href="{{ url_for('main.add_notice') }}" class="btn btn-success">Post New Notice</a>
+    {% endif %}
+</div>
+
+{% for notice in notices %}
+<div class="card mb-3">
+    <div class="card-body">
+        <div class="d-flex justify-content-between">
+            <h5 class="card-title">{{ notice.title }}</h5>
+            <!-- NEW DELETE BUTTON FORM -->
+            {% if current_user.role == 'admin' %}
+            <form action="{{ url_for('main.delete_notice', notice_id=notice.id) }}" method="POST">
+                <button type="submit" class="btn btn-sm btn-outline-danger" onclick="return confirm('Are you sure you want to delete this notice?');">
+                    <i class="fas fa-trash-alt"></i> Delete
+                </button>
+            </form>
+            {% endif %}
+        </div>
+        <p class="card-text">{{ notice.content }}</p>
+    </div>
+    <div class="card-footer text-muted">
+        Posted on {{ notice.date_posted.strftime('%d-%b-%Y %I:%M %p') }} by {{ notice.author.username }}
+    </div>
+</div>
+{% else %}
+<div class="alert alert-info">No notices have been posted yet.</div>
+{% endfor %}
+{% endblock %}

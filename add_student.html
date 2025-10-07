@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Details for a Student</h2>
+<form method="POST" action="">
+    {{ form.hidden_tag() }}
+    <div class="mb-3">{{ form.user.label(class="form-label") }} {{ form.user(class="form-select") }}</div>
+    <div class="mb-3">{{ form.name.label(class="form-label") }} {{ form.name(class="form-control") }}</div>
+    <div class="mb-3">{{ form.student_id_number.label(class="form-label") }} {{ form.student_id_number(class="form-control") }}</div>
+    <div class="mb-3">{{ form.course.label(class="form-label") }} {{ form.course(class="form-control") }}</div>
+    <div class="mb-3">{{ form.contact_number.label(class="form-label") }} {{ form.contact_number(class="form-control") }}</div>
+    <div class="mb-3">{{ form.guardian_name.label(class="form-label") }} {{ form.guardian_name(class="form-control") }}</div>
+    <div class="mb-3">{{ form.guardian_contact.label(class="form-label") }} {{ form.guardian_contact(class="form-control") }}</div>
+    <div class="mb-3">{{ form.submit(class="btn btn-primary") }}</div>
+</form>
+{% endblock %}

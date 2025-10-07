@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1>Manage All Fees</h1>
+    <a href="{{ url_for('main.add_fee') }}" class="btn btn-success">Create New Fee Record</a>
+</div>
+<table class="table table-hover">
+    <thead>
+        <tr>
+            <th>Student Name</th>
+            <th>Amount</th>
+            <th>Month/Year</th>
+            <th>Due Date</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for fee in fees %}
+        <tr>
+            <td>{{ fee.student.name }}</td>
+            <td>₹{{ "%.2f"|format(fee.amount) }}</td>
+            <td>{{ fee.month_year }}</td>
+            <td>{{ fee.due_date.strftime('%d-%b-%Y') }}</td>
+            <td>
+                {% if fee.status == 'Paid' %}
+                    <span class="badge bg-success">Paid on {{ fee.paid_date.strftime('%d-%b-%Y') }}</span>
+                {% else %}
+                    <span class="badge bg-danger">Pending</span>
+                {% endif %}
+            </td>
+            <td>
+                {% if fee.status == 'Pending' %}
+                <form action="{{ url_for('main.mark_fee_paid', fee_id=fee.id) }}" method="POST" style="display:inline;">
+                    <button type="submit" class="btn btn-sm btn-info">Mark as Paid</button>
+                </form>
+                {% endif %}
+            </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-center">No fee records found.</td></tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}
